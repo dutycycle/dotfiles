@@ -3,6 +3,10 @@ vim.o.autoread = true
 vim.opt.updatetime = 200
 vim.opt.iskeyword:remove("_")
 
+vim.keymap.set("n", "<leader>vn", function()
+  vim.opt.number = not vim.opt.number:get()
+end, { desc = "Toggle line numbers" })
+
 local autoread_group = vim.api.nvim_create_augroup("kai_autoread", { clear = true })
 
 vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold", "CursorHoldI", "FocusGained", "TermClose", "TermLeave" }, {
@@ -46,14 +50,15 @@ require("lazy").setup({
   {
     "rose-pine/neovim",
     name = "rose-pine",
+  },
+  -- Zenwritten Light colorscheme
+  {
+    "zenbones-theme/zenbones.nvim",
+    dependencies = "rktjmp/lush.nvim",
     priority = 1000,
     config = function()
-      require("rose-pine").setup({
-        styles = {
-          transparency = true,
-        },
-      })
-      vim.cmd.colorscheme("rose-pine-dawn")
+      vim.o.background = "light"
+      vim.cmd.colorscheme("zenwritten")
     end,
   },
   -- Tmux navigation plugin
@@ -88,6 +93,7 @@ require("lazy").setup({
     },
     config = function()
       local telescope = require("telescope")
+      local telescope_config = require("telescope.config")
       local builtin = require("telescope.builtin")
       local actions = require("telescope.actions")
 
@@ -96,8 +102,15 @@ require("lazy").setup({
         actions.open_qflist(prompt_bufnr)
       end
 
+      local vimgrep_arguments = { unpack(telescope_config.values.vimgrep_arguments) }
+      table.insert(vimgrep_arguments, "--hidden")
+      table.insert(vimgrep_arguments, "--glob=!.git/*")
+
       telescope.setup({
         defaults = {
+          -- Include dot directories while keeping .gitignore respected
+          vimgrep_arguments = vimgrep_arguments,
+          file_ignore_patterns = { ".git/" },
           mappings = {
             i = {
               ["<C-u>"] = false,
@@ -111,6 +124,14 @@ require("lazy").setup({
               ["<C-k>"] = "move_selection_previous",
               ["<C-q>"] = send_results_to_qf,
             },
+          },
+        },
+        pickers = {
+          find_files = {
+            hidden = true,
+            follow = true,
+            no_ignore = false,
+            no_ignore_parent = false,
           },
         },
       })

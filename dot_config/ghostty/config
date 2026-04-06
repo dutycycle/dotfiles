@@ -1,4 +1,8 @@
 command = /opt/homebrew/bin/fish 
-theme = Rose Pine Dawn
+theme = Zenwritten Light 
+cursor-style = block
+cursor-style-blink = true
+shell-integration-features = no-cursor
 #background-image = /Users/kai/background.png
 #background-image-opacity = .1
+keybind = shift+enter=text:\x1b\r

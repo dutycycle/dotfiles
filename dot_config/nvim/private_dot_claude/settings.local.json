@@ -6,7 +6,9 @@
       "Bash(test:*)",
       "Read(//Users/kai/.local/state/nvim/**)",
       "Bash(nvim:*)",
-      "WebFetch(domain:neovim.io)"
+      "WebFetch(domain:neovim.io)",
+      "WebFetch(domain:github.com)",
+      "Bash(find:*)"
     ],
     "deny": [],
     "ask": []
