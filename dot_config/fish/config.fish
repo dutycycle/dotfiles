@@ -4,11 +4,9 @@ if status is-interactive
     zoxide init fish | source
 end
 
-# bun
-set --export BUN_INSTALL "$HOME/.bun"
-set --export PATH $BUN_INSTALL/bin $PATH
-source "$HOME/.basilica/env.fish"
-
 
 # mise - tool version manager
 mise activate fish | source
+
+# uv
+fish_add_path "/Users/kai/.local/bin"

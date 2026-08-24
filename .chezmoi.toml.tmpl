@@ -1,0 +1,6 @@
+{{- $awsProfile := promptStringOnce . "awsProfile" "AWS profile" -}}
+{{- $pulumiPassphraseFile := promptStringOnce . "pulumiPassphraseFile" "Pulumi config passphrase file" (printf "%s/pulumi_passphrase" .chezmoi.homeDir) -}}
+
+[data]
+    awsProfile = {{ $awsProfile | quote }}
+    pulumiPassphraseFile = {{ $pulumiPassphraseFile | quote }}

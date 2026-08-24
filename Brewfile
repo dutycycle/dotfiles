@@ -1,4 +1,5 @@
 brew "chezmoi"
+brew "mise"
 brew "fish"
 brew "fzf"
 brew "gdk-pixbuf"

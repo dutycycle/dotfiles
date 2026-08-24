@@ -6,3 +6,4 @@ shell-integration-features = no-cursor
 #background-image = /Users/kai/background.png
 #background-image-opacity = .1
 keybind = shift+enter=text:\x1b\r
+shell-integration-features = ssh-env,ssh-terminfo

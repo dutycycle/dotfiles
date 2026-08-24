@@ -31,6 +31,15 @@ vim.api.nvim_create_autocmd("FileChangedShellPost", {
   end,
 })
 
+local markdown_ts_group = vim.api.nvim_create_augroup("kai_markdown_treesitter", { clear = true })
+vim.api.nvim_create_autocmd("FileType", {
+  group = markdown_ts_group,
+  pattern = "markdown",
+  callback = function(event)
+    pcall(vim.treesitter.stop, event.buf)
+  end,
+})
+
 
 -- ~/.config/nvim/init.lua
 -- Ensure lazy.nvim is installed
@@ -375,46 +384,16 @@ require("lazy").setup({
       vim.keymap.set("n", "<leader>l", "<cmd>Format<cr>", { desc = "Format buffer" })
     end,
   },
-  -- Markdown rendering plugin
-  {
-    "MeanderingProgrammer/render-markdown.nvim",
-    dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
-    ft = { "markdown" },
-    config = function()
-      require("render-markdown").setup({
-        -- Disable rendering in insert mode, enable in normal mode
-        render_modes = { "n", "c", "i" },
-        -- Optional: customize appearance
-        heading = {
-          -- Add icons to headings
-          enabled = true,
-          sign = true,
-          icons = { "󰲡 ", "󰲣 ", "󰲥 ", "󰲧 ", "󰲩 ", "󰲫 " },
-        },
-        code = {
-          -- Style for code blocks
-          enabled = true,
-          sign = true,
-          style = "full",
-          border = "thin",
-        },
-        bullet = {
-          -- Custom bullet points
-          enabled = true,
-          icons = { "●", "○", "◆", "◇" },
-        },
-      })
-    end,
-  },
   -- Treesitter for syntax highlighting
   {
     "nvim-treesitter/nvim-treesitter",
     build = ":TSUpdate",
     config = function()
       require("nvim-treesitter.configs").setup({
-        ensure_installed = { "markdown", "markdown_inline" },
+        ensure_installed = {},
         highlight = {
           enable = true,
+          disable = { "markdown", "markdown_inline" },
         },
       })
     end,
@@ -460,8 +439,6 @@ require("lazy").setup({
         capabilities = blink.get_lsp_capabilities(capabilities)
       end
 
-      local util = require("lspconfig.util")
-
       vim.diagnostic.config({
         virtual_text = { current_line = true },
       })
@@ -484,11 +461,11 @@ require("lazy").setup({
         end,
       })
 
-      vim.lsp.config("basedpyright", {
+      vim.lsp.config("ty", {
         capabilities = capabilities,
-        cmd = { "uv", "run", "/Users/kai/.local/bin/basedpyright-langserver", "--stdio" },
+        cmd = { "ty", "server" },
         filetypes = { "python" },
-        root_markers = { "pyproject.toml", "setup.cfg", "setup.py", "pyrightconfig.json", ".python-version", ".git" },
+        root_markers = { "pyproject.toml", "ty.toml", "setup.cfg", "setup.py", ".python-version", ".git" },
       })
 
       vim.lsp.config("ruff", {
@@ -502,10 +479,10 @@ require("lazy").setup({
       })
 
       mason_lspconfig.setup({
-        ensure_installed = { "basedpyright", "ruff" },
+        ensure_installed = { "ty", "ruff" },
       })
 
-      vim.lsp.enable({ "basedpyright", "ruff" })
+      vim.lsp.enable({ "ty", "ruff" })
     end,
   },
 })
