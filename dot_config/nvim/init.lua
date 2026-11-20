@@ -55,20 +55,23 @@ vim.opt.rtp:prepend(lazypath)
 
 -- Setup plugins
 require("lazy").setup({
-  -- Rose Pine colorscheme
+  -- Rosé Pine Dawn colorscheme
   {
     "rose-pine/neovim",
     name = "rose-pine",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      vim.o.background = "light"
+      require("rose-pine").setup({ variant = "dawn" })
+      vim.cmd.colorscheme("rose-pine")
+    end,
   },
   -- Zenwritten Light colorscheme
   {
     "zenbones-theme/zenbones.nvim",
     dependencies = "rktjmp/lush.nvim",
-    priority = 1000,
-    config = function()
-      vim.o.background = "light"
-      vim.cmd.colorscheme("zenwritten")
-    end,
+    lazy = true,
   },
   -- Tmux navigation plugin
   {

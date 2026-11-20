@@ -1,5 +1,5 @@
 command = /opt/homebrew/bin/fish 
-theme = Zenwritten Light 
+theme = Rose Pine Dawn
 cursor-style = block
 cursor-style-blink = true
 shell-integration-features = no-cursor
