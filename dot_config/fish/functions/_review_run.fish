@@ -11,11 +11,11 @@ function _review_run --description 'Internal runner for review worktree sessions
 
     switch $agent
         case claude
-            claude $extra_args "$prompt"
+            claude --dangerously-skip-permissions $extra_args "$prompt"
         case codex
-            codex $extra_args "$prompt"
+            codex --dangerously-bypass-approvals-and-sandbox $extra_args "$prompt"
         case agy
-            agy $extra_args -i "$prompt"
+            agy --dangerously-skip-permissions $extra_args -i "$prompt"
         case '*'
             echo "review: unsupported agent '$agent' (expected: claude, codex, or agy)" >&2
             return 1
